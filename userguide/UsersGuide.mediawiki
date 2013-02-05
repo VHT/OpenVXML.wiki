@@ -1,0 +1,89 @@
+=User's Guide=
+
+This guide provides an extremely high-level
+overview of OpenVXML, and how it fits into the context of a voice platform; it
+then introduces the OpenVXML Designer and describes the components used in
+voice application design.  After that, it provides a detailed walk through
+of the steps involved in creating and deploying an application.
+
+==The Big Picture (Greatly Simplified)==
+
+[[Image:wiki/userguide/images/simplifiedVoiceOverview.png]]
+
+This diagram illustrates the basic components of an IVR as it is configured when using the open source version of OpenVXML. The application is first created with the OpenVXML Designer; it is then exported and uploaded (as a Web ARchvie, or WAR file) to an Apache Tomcat installation (although it could be any valid Java servlet container). The voice browsers are typically configured to request VXML from the webserver when a caller dials into the system. The VXML instructs the voice browser to play the configured audio files and TTS prompts for the caller, what to expect from the caller as input, and subsequent actions to take based on the caller's response.
+
+One of the ideas behind OpenVXML Designer is to keep the logic separate from the presentation.  Given this, there are two main components, the Voice and the Workflow. The Workflow handles the logic and decisions to be made, any sort of database or webservice queries, transfers, the attachment of data, and more generally the basic layout of a callflow.  The Voice contains all VUI (voice user interface) resources, such as the audio and grammar files.  The Voice is also responsible for playing dynamic data (like an account balance or a date) back to the caller.  A Voice is language-specific; a Workflow can be made multilingual by adding a second Voice for the new language.
+<br>
+===What's Next?===
+
+*[[#Installation|Installation]]
+**[[#Installing_the_OpenVXML_Designer|Installing the OpenVXML Designer]]
+**[[#Running_OpenVXML_for_the_first_time|Running OpenVXML for the first time]]
+*[[#Voices|Voices]]
+**[[#Creating_a_Voice_Project|Creating a Voice Project]]
+**[[#Adding_Audio_Files_to_a_Voice|Adding Audio Files to a Voice]]
+**[[#Listening_to_an_Audio_File|Listening to an Audio File]]
+**[[#Creating_a_Grammar_File|Creating a Grammar File]]
+**[[#Presenting_Dynamic_Values|Presenting Dynamic Values]]
+**[[#Creating_Shared_Content|Creating Shared Content]]
+*[[#Workflows_and_Interactive_Workflows|Workflows and Interactive Workflows]]
+**[[#Workflows|Workflows]]
+**[[#Interactive_Workflows|Interactive Workflows]]
+**[[#A_Historical_Note_about_Application_Fragments|A Historical Note about Application Fragments]]
+**[[#Creating_a_Workflow|Creating a Workflow]]
+**[[#Creating_an_Interactive_Workflow|Creating an Interactive Workflow]]
+**[[#Opening_a_Project|Opening a Project]]
+*[[#The_Editor|The Editor]]
+**[[#Adding_and_Connecting_a_Module|Adding and Connecting a Module]]
+**[[#Formatting_the_Diagram|Formatting the Diagram]]
+*[[#Canvases|Canvases]]
+**[[#Adding_Additional_Canvases|Adding Additional Canvases]]
+**[[#Deleting_a_Canvas|Deleting a Canvas]]
+**[[#Renaming_a_Canvas|Renaming a Canvas]]
+*[[#Modules|Modules]]
+**[[#Non-Interactive_Modules_.28Workflows_and_Interactive_Workflows.29|Non-Interactive Modules (Workflows and Interactive Workflows)]]
+***[[#Script_Module|Script Module]]
+****[[#Using_Java_in_a_Script_Module|Using Java in a Script Module]]
+****[[#Accessing_and_Manipulating_Business_Objects_from_the_Script_Module|Accessing and Manipulating Business Objects from the Script Module]]
+****[[#Creating_OpenVXML_Variables_in_Script_Blocks|Creating OpenVXML Variables in Script Blocks]]
+****[[#Using_Arrays|Using Arrays in a Script Module]]
+****[[#Using_Maps|Using Maps in a Script Module]]
+****[[#Setting_the_Brand_from_a_Script_Module|Setting the Brand from a Script Module]]
+****[[#Setting_the_Language_from_a_Script_Module|Setting the Language from a Script Module]]
+****[[#Accessing_URL_Parameters_from_a_Script_Module|Accessing URL Parameters from a Script Module]]
+***[[#Subdialog_Module|Subdialog Module]]
+***[[#Variable_Assignment_Module|Variable Assignment Module]]
+***[[#Decision_Module|Decision Module]]
+***[[#Branch_Module|Branch Module]]
+***[[#Portal_Exit_Module|Portal Exit Module]]
+***[[#Portal_Entry_Module|Portal Entry Module]]
+***[[#Return_Module|Return Module]]
+***[[#Soap_Webservice_Module|Soap Webservice Module]]
+****[[#Building_the_Input_Document|Building the Input Document]]
+****[[#Processing_the_Response|Processing the Response]]
+****[[#Example:_Processing_an_XML_Response|Processing an XML Response]]
+***[[#Database_Query_Module|Database Query Module]]
+****[[#Creating_a_New_Database_Object|Creating a New Database Object]]
+****[[#Defining_a_Database_Table|Defining a Database Table]]
+****[[#Defining_a_Business_Object|Defining a Business Object]]
+****[[#Adding_a_Database_Query_Module|Adding a Database Query Module]]
+**[[#Interactive_Modules|Interactive Modules]]
+***[[#PlayPrompt_Module|PlayPrompt Module]]
+***[[#Question_Module|Question Module]]
+****[[#DTMF_and_Speech_Properties|DTMF and Speech Properties]]
+****[[#DTMF_Only_Properties|DTMF Only Properties]]
+****[[#Speech_Only_Properties|Speech Only Properties]]
+***[[#Option_Set_Module|Option Set Module]]
+***[[#Record_Module|Record Module]]
+***[[#Transfer_Module|Transfer Module]]
+*[[#Useful_Things_to_Know|Useful Things to Know]]
+**[[#Deploying_OpenVXML_Web_Applications|Deploying OpenVXML Web Applications]]
+**[[#Variable_Propagation|Variable Propagation]]
+**[[#Dealing_with_Sensitive_Data|Dealing with Sensitive Data]]
+**[[#Debugging_Tips_and_Techniques|Debugging Tips and Techniques]]
+**[[#Setting_Default_Values|Setting Default Values]]
+***[[#Workspace_Defaults|Workspace Defaults]]
+***[[#Project_Defaults|Project Defaults]]
+***[[#Defaults_in_the_Workflow|Defaults in the Workflow]]
+***[[#Defaults_and_Brands|Defaults and Brands]]
+**[[#DataTypes|DataTypes]]
