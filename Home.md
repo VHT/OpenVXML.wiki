@@ -1,3 +1,3 @@
 Welcome to the OpenVXML wiki!
 
-[User Guide](UsersGuide.mediawiki)
+[User Guide](wiki/UsersGuide.mediawiki)
