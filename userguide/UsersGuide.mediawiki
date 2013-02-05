@@ -16,9 +16,9 @@ One of the ideas behind OpenVXML Designer is to keep the logic separate from the
 <br>
 ===What's Next?===
 
-*[[#Installation|Installation]]
-**[[#Installing_the_OpenVXML_Designer|Installing the OpenVXML Designer]]
-**[[#Running_OpenVXML_for_the_first_time|Running OpenVXML for the first time]]
+*[[UsersGuide_Installation|Installation]]
+**[[UsersGuide_Installation#Installing_the_OpenVXML_Designer|Installing the OpenVXML Designer]]
+**[[UsersGuide_Installation#Running_OpenVXML_for_the_first_time|Running OpenVXML for the first time]]
 *[[#Voices|Voices]]
 **[[#Creating_a_Voice_Project|Creating a Voice Project]]
 **[[#Adding_Audio_Files_to_a_Voice|Adding Audio Files to a Voice]]
