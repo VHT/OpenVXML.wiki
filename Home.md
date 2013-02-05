@@ -1,2 +1,2 @@
 Welcome to the OpenVXML wiki!
-![Test Image](images/audioFolderExample.png)
+![Test Image](wiki/images/audioFolderExample.png)
