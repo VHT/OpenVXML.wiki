@@ -8,7 +8,7 @@ of the steps involved in creating and deploying an application.
 
 ==The Big Picture (Greatly Simplified)==
 
-[[userguide/images/simplifiedVoiceOverview.png]]
+[[images/simplifiedVoiceOverview.png]]
 
 This diagram illustrates the basic components of an IVR as it is configured when using the open source version of OpenVXML. The application is first created with the OpenVXML Designer; it is then exported and uploaded (as a Web ARchvie, or WAR file) to an Apache Tomcat installation (although it could be any valid Java servlet container). The voice browsers are typically configured to request VXML from the webserver when a caller dials into the system. The VXML instructs the voice browser to play the configured audio files and TTS prompts for the caller, what to expect from the caller as input, and subsequent actions to take based on the caller's response.
 
